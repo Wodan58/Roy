@@ -1,16 +1,15 @@
 #
 #   module  : makefile
-#   version : 1.9
-#   date    : 12/16/24
+#   version : 1.10
+#   date    : 12/12/26
 #
 .POSIX:
 .SUFFIXES:
 .SUFFIXES: .c .o .joy
 
 PROG   = fib
-# Use CC environment variable
-# CC   = gcc
-CFLAGS = -O3 -Wall -Wextra -Wpedantic -Werror -Wno-unused-parameter
+CC     = gcc
+CFLAGS = -I/usr/include/gc -O3 -Wall -Wextra -pedantic -Werror -Wno-unused-parameter
 HDRS   = globals.h
 OBJS   = $(PROG).o main.o writ.o print.o
 
@@ -25,7 +24,7 @@ prep:
 	sh deps.sh .
 
 .c.o:
-	$(CC) -o$@ $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $<
 
 .joy.c:
 	./joy -c $<
